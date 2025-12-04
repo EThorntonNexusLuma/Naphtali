@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satellitor Blog | Content Management System</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-tertiary: #1a1a1a;
+            --bg-card: #161616;
+            --text-primary: #ffffff;
+            --text-secondary: #9ca3af;
+            --text-tertiary: #6b7280;
+            --accent: #c0c0c0;
+            --accent-hover: #e5e5e5;
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --glow: 0 0 40px rgba(192, 192, 192, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Background Effects */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(192, 192, 192, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(192, 192, 192, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.01) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Grid Pattern Overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 1;
+            animation: slideGrid 20s linear infinite;
+        }
+        
+        @keyframes slideGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .logo:hover {
+            transform: translateX(5px);
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 20px rgba(192, 192, 192, 0.3);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .user-avatar:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem 2rem;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Header Section */
+        .header {
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 5s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(30deg); }
+        }
+        
+        .header-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: slideIn 0.7s ease-out backwards;
+            transform-style: preserve-3d;
+        }
+        
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(-30px) rotateY(-10deg);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0) rotateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px) rotateX(5deg);
+            box-shadow: var(--shadow);
+            border-color: var(--accent);
+            background: linear-gradient(135deg, var(--bg-card), rgba(192, 192, 192, 0.05));
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .stat-card:hover::before {
+            left: 100%;
+        }
+        
+        .stat-label {
+            color: var(--text-tertiary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-change {
+            font-size: 0.9rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .stat-icon {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+        
+        /* Action Buttons */
+        .action-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: var(--bg-primary);
+            box-shadow: 0 10px 30px rgba(192, 192, 192, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(192, 192, 192, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--bg-secondary);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:active::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Articles Grid */
+        .articles-section {
+            margin-top: 3rem;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--bg-tertiary);
+            padding: 0.25rem;
+            border-radius: 8px;
+        }
+        
+        .toggle-btn {
+            padding: 0.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        
+        .toggle-btn.active {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .article-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInScale 0.5s ease-out backwards;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                transform: scale(0.95) rotateX(-5deg);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) rotateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .article-card:nth-child(odd) { animation-delay: 0.1s; }
+        .article-card:nth-child(even) { animation-delay: 0.2s; }
+        
+        .article-card:hover {
+            transform: translateY(-10px) rotateX(2deg) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), var(--glow);
+            border-color: var(--accent);
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .article-card:hover .article-image {
+            transform: scale(1.1);
+        }
+        
+        .article-content {
+            padding: 1.5rem;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: var(--text-tertiary);
+            font-size: 0.85rem;
+        }
+        
+        .article-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .article-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .status-published {
+            background: rgba(192, 192, 192, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(192, 192, 192, 0.3);
+        }
+        
+        .status-draft {
+            background: rgba(251, 191, 36, 0.1);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+        
+        .article-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+        
+        .article-card:hover .article-title {
+            color: var(--accent);
+        }
+        
+        .article-excerpt {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .article-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .article-btn {
+            flex: 1;
+            padding: 0.5rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .article-btn:hover {
+            background: var(--accent);
+            color: var(--bg-primary);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+        
+        /* Quick Actions FAB */
+        .fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(192, 192, 192, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            animation: floatIn 0.5s ease-out;
+        }
+        
+        @keyframes floatIn {
+            from {
+                transform: translateY(100px) scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 15px 50px rgba(192, 192, 192, 0.6);
+        }
+        
+        .fab-icon {
+            width: 24px;
+            height: 24px;
+            fill: var(--bg-primary);
+            transition: transform 0.3s ease;
+        }
+        
+        .fab:hover .fab-icon {
+            transform: rotate(-90deg);
+        }
+        
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease-out;
+            position: relative;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px) scale(0.95);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            background: var(--bg-tertiary);
+            border: none;
+            border-radius: 50%;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            background: var(--accent);
+            color: var(--bg-primary);
+            transform: rotate(90deg);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.75rem;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: var(--bg-primary);
+            box-shadow: 0 0 20px rgba(192, 192, 192, 0.1);
+        }
+        
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .file-upload {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-tertiary);
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--accent);
+            background: rgba(192, 192, 192, 0.05);
+        }
+        
+        .file-input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .file-label {
+            text-align: center;
+            color: var(--text-secondary);
+        }
+        
+        .file-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            fill: var(--text-tertiary);
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-overlay"></div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">S</div>
+                <span>Satellitor Blog</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link">Dashboard</a>
+                <a href="#" class="nav-link">Articles</a>
+                <a href="#" class="nav-link">Analytics</a>
+                <a href="#" class="nav-link">Settings</a>
+            </div>
+            <div class="user-menu">
+                <button class="btn btn-secondary">Join Waitlist</button>
+                <div class="user-avatar">JD</div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Create an SEO Blog That Manages Itself</h1>
+            <p class="header-subtitle">Automatically write, publish and rank blog posts on an auto-built SEO blog</p>
+        </div>
+        
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Published Articles</div>
+                <div class="stat-value">127</div>
+                <div class="stat-change">
+                    <svg class="stat-icon" viewBox="0 0 20 20">
+                        <path d="M10 3l7 14H3L10 3z"/>
+                    </svg>
+                    +12% this month
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Monthly Views</div>
+                <div class="stat-value">45.2K</div>
+                <div class="stat-change">
+                    <svg class="stat-icon" viewBox="0 0 20 20">
+                        <path d="M10 3l7 14H3L10 3z"/>
+                    </svg>
+                    +28% growth
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Engagement Rate</div>
+                <div class="stat-value">4.8%</div>
+                <div class="stat-change">
+                    <svg class="stat-icon" viewBox="0 0 20 20">
+                        <path d="M10 3l7 14H3L10 3z"/>
+                    </svg>
+                    +0.5% increase
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">SEO Score</div>
+                <div class="stat-value">92/100</div>
+                <div class="stat-change">
+                    <svg class="stat-icon" viewBox="0 0 20 20">
+                        <path d="M10 3l7 14H3L10 3z"/>
+                    </svg>
+                    Excellent
+                </div>
+            </div>
+        </div>
+        
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <button class="btn btn-primary" onclick="openModal()">
+                <span>+ Create New Article</span>
+            </button>
+            <button class="btn btn-secondary">Import Article</button>
+            <button class="btn btn-secondary">Bulk Actions</button>
+            <button class="btn btn-secondary">SEO Analysis</button>
+        </div>
+        
+        <!-- Articles Section -->
+        <div class="articles-section">
+            <div class="section-header">
+                <h2 class="section-title">Recent Articles</h2>
+                <div class="view-toggle">
+                    <button class="toggle-btn active">Grid</button>
+                    <button class="toggle-btn">List</button>
+                </div>
+            </div>
+            
+            <div class="articles-grid">
+                <!-- Article Card 1 -->
+                <article class="article-card">
+                    <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=400&h=200&fit=crop" alt="AI Article" class="article-image">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">Nov 18, 2025</span>
+                            <span class="article-status status-published">Published</span>
+                        </div>
+                        <h3 class="article-title">Unlock the Power of AI Audio: Converting Articles to Audio Made Easy</h3>
+                        <p class="article-excerpt">Enhance Your Learning: Convert Articles to Audio and Beyond Knowledge Effectively...</p>
+                        <div class="article-actions">
+                            <button class="article-btn">Edit</button>
+                            <button class="article-btn">Analytics</button>
+                            <button class="article-btn">Preview</button>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Article Card 2 -->
+                <article class="article-card">
+                    <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=400&h=200&fit=crop" alt="Content Strategy" class="article-image">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">Nov 9, 2025</span>
+                            <span class="article-status status-published">Published</span>
+                        </div>
+                        <h3 class="article-title">The Ultimate Guide to Converting Articles to Audio: A Step-by-Step Tutorial</h3>
+                        <p class="article-excerpt">Making Text Accessible: Convert Your Articles to Audio for All Audiences...</p>
+                        <div class="article-actions">
+                            <button class="article-btn">Edit</button>
+                            <button class="article-btn">Analytics</button>
+                            <button class="article-btn">Preview</button>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Article Card 3 -->
+                <article class="article-card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=200&fit=crop" alt="SEO Strategy" class="article-image">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">Nov 24, 2025</span>
+                            <span class="article-status status-draft">Draft</span>
+                        </div>
+                        <h3 class="article-title">The Future of Content Consumption: Converting Articles to Audio</h3>
+                        <p class="article-excerpt">Scaling Your Business: Content Your Articles to Audio and Search a Wider Audience...</p>
+                        <div class="article-actions">
+                            <button class="article-btn">Edit</button>
+                            <button class="article-btn">Analytics</button>
+                            <button class="article-btn">Preview</button>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Article Card 4 -->
+                <article class="article-card">
+                    <img src="https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?w=400&h=200&fit=crop" alt="Data Analytics" class="article-image">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">Nov 12, 2025</span>
+                            <span class="article-status status-published">Published</span>
+                        </div>
+                        <h3 class="article-title">Elevate Your Reading Experience: Convert Articles to High-Quality Audio</h3>
+                        <p class="article-excerpt">Create immersive audio content from your written articles with cutting-edge AI technology...</p>
+                        <div class="article-actions">
+                            <button class="article-btn">Edit</button>
+                            <button class="article-btn">Analytics</button>
+                            <button class="article-btn">Preview</button>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Article Card 5 -->
+                <article class="article-card">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=200&fit=crop" alt="Technology" class="article-image">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">Nov 22, 2025</span>
+                            <span class="article-status status-draft">Draft</span>
+                        </div>
+                        <h3 class="article-title">Automate Content at Scale: The Only Fully Automated SEO Blog Solution</h3>
+                        <p class="article-excerpt">Say goodbye to manual writing and publishing. Automate the entire process with AI...</p>
+                        <div class="article-actions">
+                            <button class="article-btn">Edit</button>
+                            <button class="article-btn">Analytics</button>
+                            <button class="article-btn">Preview</button>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Article Card 6 -->
+                <article class="article-card">
+                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=400&h=200&fit=crop" alt="Business Growth" class="article-image">
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="article-date">Nov 16, 2025</span>
+                            <span class="article-status status-published">Published</span>
+                        </div>
+                        <h3 class="article-title">Save Time & Effort: A Fully Automated Blog Without Any Improvement Required</h3>
+                        <p class="article-excerpt">Focus on your core business while your blog runs itself with intelligent automation...</p>
+                        <div class="article-actions">
+                            <button class="article-btn">Edit</button>
+                            <button class="article-btn">Analytics</button>
+                            <button class="article-btn">Preview</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Floating Action Button -->
+    <button class="fab" onclick="openModal()">
+        <svg class="fab-icon" viewBox="0 0 24 24">
+            <path d="M12 5v14m-7-7h14"/>
+        </svg>
+    </button>
+    
+    <!-- Modal -->
+    <div class="modal" id="articleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create New Article</h2>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            
+            <form>
+                <div class="form-group">
+                    <label class="form-label">Article Title</label>
+                    <input type="text" class="form-input" placeholder="Enter your article title...">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">SEO Keywords</label>
+                    <input type="text" class="form-input" placeholder="Enter keywords separated by commas...">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Content</label>
+                    <textarea class="form-textarea" placeholder="Start writing your article or let AI generate it..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Featured Image</label>
+                    <div class="file-upload">
+                        <input type="file" class="file-input" accept="image/*">
+                        <div class="file-label">
+                            <svg class="file-icon" viewBox="0 0 24 24">
+                                <path fill="currentColor" d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/>
+                            </svg>
+                            <p>Click to upload or drag and drop</p>
+                            <p style="font-size: 0.85rem; margin-top: 0.5rem;">PNG, JPG up to 10MB</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-bar" style="margin-top: 2rem;">
+                    <button type="button" class="btn btn-primary" style="flex: 1;">
+                        Generate with AI
+                    </button>
+                    <button type="submit" class="btn btn-secondary" style="flex: 1;">
+                        Save as Draft
+                    </button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">
+                        Publish Now
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Modal functionality
+        function openModal() {
+            document.getElementById('articleModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            document.getElementById('articleModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal on outside click
+        document.getElementById('articleModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // Animate stats on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideIn 0.7s ease-out';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.stat-card').forEach(card => {
+            observer.observe(card);
+        });
+        
+        // Add parallax effect to grid overlay
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const gridOverlay = document.querySelector('.grid-overlay');
+            gridOverlay.style.transform = `translateY(${scrolled * 0.3}px)`;
+        });
+        
+        // Add ripple effect to buttons
+        document.querySelectorAll('.btn, .article-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+        
+        // Toggle view mode
+        document.querySelectorAll('.toggle-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Add hover effect to article cards with 3D tilt
+        document.querySelectorAll('.article-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = e.target.getAttribute('href');
+                if (target && target !== '#') {
+                    document.querySelector(target).scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add loading state simulation
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const originalText = this.innerHTML;
+                this.innerHTML = '<span class="loading"></span> Processing...';
+                this.disabled = true;
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.disabled = false;
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>

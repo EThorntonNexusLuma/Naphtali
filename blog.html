@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blog - Naphtali Bryant - Articles on education leadership, career development, and innovation">
+    <meta name="keywords" content="education blog, leadership articles, career development, innovation, Naphtali Bryant">
+    <title>Blog | Naphtali Bryant</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.7) 0%, rgba(13, 13, 13, 0.75) 50%, rgba(26, 26, 26, 0.7) 100%);
+            background-attachment: fixed;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(26, 26, 26, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #FFB703 0%, #ff9a00 100%);
+            border-radius: 6px;
+            border: 2px solid rgba(26, 26, 26, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #ffc933 0%, #ffb033 100%);
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 183, 3, 0.2);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: color 0.3s;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo:hover {
+            color: #FFB703;
+        }
+
+        .logo svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #FFB703;
+        }
+
+        .contact-btn {
+            background: linear-gradient(135deg, #c0c0c0 0%, #a8a8a8 100%);
+            color: #ffffff;
+            padding: 0.7rem 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Main Content */
+        .blog-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 120px 5% 4rem;
+        }
+
+        .blog-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .blog-header h1 {
+            font-size: 3rem;
+            color: #FFB703;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 30px rgba(255, 183, 3, 0.6);
+        }
+
+        .blog-header p {
+            color: #cccccc;
+            font-size: 1.2rem;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: rgba(61, 61, 61, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            border-color: rgba(255, 183, 3, 0.3);
+        }
+
+        .blog-card-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(26, 26, 26, 0.3) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 3rem;
+        }
+
+        .blog-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .blog-card-content {
+            padding: 2rem;
+        }
+
+        .blog-card-title {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .blog-card-excerpt {
+            color: #cccccc;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #999;
+            font-size: 0.9rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .blog-card-author {
+            color: #FFB703;
+            font-weight: 500;
+        }
+
+        .blog-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 6rem 2rem;
+            background: rgba(61, 61, 61, 0.2);
+            border-radius: 12px;
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .blog-empty h2 {
+            color: #ffffff;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-empty p {
+            color: #999;
+            font-size: 1.1rem;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: rgba(61, 61, 61, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-header {
+            padding: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .modal-header h2 {
+            color: #FFB703;
+            font-size: 2rem;
+            flex: 1;
+            margin-right: 1rem;
+        }
+
+        .close {
+            color: #ffffff;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(90deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .blog-container {
+                padding: 100px 4% 3rem;
+            }
+
+            .blog-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .blog-header p {
+                font-size: 1.1rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .contact-btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .contact-btn {
+                padding: 0.5rem 1.2rem;
+                font-size: 0.8rem;
+            }
+
+            .blog-container {
+                padding: 80px 5% 3rem;
+            }
+
+            .blog-header {
+                margin-bottom: 3rem;
+            }
+
+            .blog-header h1 {
+                font-size: 2rem;
+            }
+
+            .blog-header p {
+                font-size: 1rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .blog-card-image {
+                height: 200px;
+            }
+
+            .blog-card-content {
+                padding: 1.5rem;
+            }
+
+            .blog-card-title {
+                font-size: 1.3rem;
+            }
+
+            .blog-card-excerpt {
+                font-size: 0.95rem;
+            }
+
+            .blog-card-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .modal {
+                padding: 1rem;
+            }
+
+            .modal-content {
+                max-height: 85vh;
+            }
+
+            .modal-header {
+                padding: 1.5rem;
+            }
+
+            .modal-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .blog-empty {
+                padding: 4rem 1.5rem;
+            }
+
+            .blog-empty h2 {
+                font-size: 1.5rem;
+            }
+
+            .blog-empty p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            <span>Naphtali Bryant</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about-me.html">About</a></li>
+            <li><a href="blog.html" class="active">Blog</a></li>
+        </ul>
+        <a href="contact.html" class="contact-btn">Contact</a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="blog-container">
+        <div class="blog-header">
+            <h1>Articles & Insights</h1>
+            <p>Exploring education, innovation, and career development</p>
+        </div>
+
+        <div class="blog-grid" id="blogGrid">
+            <div class="blog-empty">
+                <h2>No Articles Published Yet</h2>
+                <p>Check back soon for inspiring content and insights</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Article Modal -->
+    <div class="modal" id="articleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Article Title</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div id="modalBody" style="padding: 2rem;">
+                <!-- Article content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Keyboard shortcut: Ctrl+B to open blog admin
+        document.addEventListener('keydown', function(event) {
+            if ((event.ctrlKey || event.metaKey) && event.key === 'b') {
+                event.preventDefault();
+                window.location.href = 'blog-admin.html';
+            }
+        });
+
+        // Load blog articles
+        function loadBlogArticles() {
+            const blogGrid = document.getElementById('blogGrid');
+            const stored = localStorage.getItem('blogArticles');
+            
+            if (!stored) {
+                return;
+            }
+
+            const articles = JSON.parse(stored);
+            const publishedArticles = articles.filter(article => article.status === 'published');
+
+            if (publishedArticles.length === 0) {
+                return;
+            }
+
+            publishedArticles.sort((a, b) => b.timestamp - a.timestamp);
+
+            blogGrid.innerHTML = publishedArticles.map((article, index) => {
+                const excerpt = article.content.length > 200 
+                    ? article.content.substring(0, 200) + '...' 
+                    : article.content;
+
+                return `
+                    <div class="blog-card" onclick="viewArticle(${index})">
+                        ${article.image ? 
+                            `<div class="blog-card-image">
+                                <img src="${article.image}" alt="${article.title}">
+                            </div>` :
+                            `<div class="blog-card-image">📝</div>`
+                        }
+                        <div class="blog-card-content">
+                            <h3 class="blog-card-title">${article.title}</h3>
+                            <p class="blog-card-excerpt">${excerpt}</p>
+                            <div class="blog-card-meta">
+                                <span class="blog-card-author">${article.author || 'Naphtali Bryant'}</span>
+                                <span>${article.date}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            window.publishedArticles = publishedArticles;
+        }
+
+        // View full article
+        function viewArticle(index) {
+            if (!window.publishedArticles || !window.publishedArticles[index]) {
+                return;
+            }
+
+            const article = window.publishedArticles[index];
+            const modal = document.getElementById('articleModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+
+            modalTitle.textContent = article.title;
+            modalBody.innerHTML = `
+                <div style="color: #999; margin-bottom: 2rem; font-size: 1rem;">
+                    By <span style="color: #FFB703;">${article.author || 'Naphtali Bryant'}</span> • ${article.date}
+                </div>
+                ${article.image ? 
+                    `<img src="${article.image}" alt="${article.title}" style="width: 100%; border-radius: 8px; margin-bottom: 2rem;">` : 
+                    ''
+                }
+                ${article.video ? 
+                    `<video src="${article.video}" controls style="width: 100%; border-radius: 8px; margin-bottom: 2rem;"></video>` : 
+                    ''
+                }
+                <div style="color: #f5f5f5; line-height: 1.8; white-space: pre-wrap; font-size: 1.1rem;">
+                    ${article.content}
+                </div>
+            `;
+
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('articleModal').style.display = 'none';
+        }
+
+        // Close modal on outside click
+        document.getElementById('articleModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal on escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Load articles on page load
+        window.addEventListener('load', loadBlogArticles);
+    </script>
+</body>
+</html>

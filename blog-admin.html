@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Blog Administration | Naphtali Bryant</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.7) 0%, rgba(13, 13, 13, 0.75) 50%, rgba(26, 26, 26, 0.7) 100%);
+            background-attachment: fixed;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Background overlay effect matching about page */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('../images/hero/unnamed.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            opacity: 0.03;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 183, 3, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 183, 3, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, rgba(255, 183, 3, 0.5), rgba(255, 154, 0, 0.5));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, rgba(255, 183, 3, 0.7), rgba(255, 154, 0, 0.7));
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 183, 3, 0.2);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: color 0.3s;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo:hover {
+            color: #FFB703;
+        }
+
+        .logo svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #FFB703;
+        }
+
+        .contact-btn {
+            background: linear-gradient(135deg, #c0c0c0 0%, #a8a8a8 100%);
+            color: #ffffff;
+            padding: 0.7rem 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Passkey Modal */
+        #passkeyModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        #passkeyModal.hidden {
+            display: none;
+        }
+
+        .passkey-container {
+            background: rgba(61, 61, 61, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 3rem;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            text-align: center;
+        }
+
+        .passkey-container h2 {
+            color: #FFB703;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 15px rgba(255, 183, 3, 0.6);
+        }
+
+        .passkey-container p {
+            color: #f5f5f5;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .passkey-input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 1.1rem;
+            text-align: center;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+
+        .passkey-input:focus {
+            outline: none;
+            border-color: #FFB703;
+            box-shadow: 0 0 20px rgba(255, 183, 3, 0.3);
+        }
+
+        .passkey-error {
+            color: #ff4444;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .passkey-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #FFB703 0%, #ff9a00 100%);
+            border: none;
+            border-radius: 8px;
+            color: #000000;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .passkey-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 183, 3, 0.4);
+        }
+
+        /* Main Content */
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 5% 5rem;
+            position: relative;
+            z-index: 1;
+            min-height: calc(100vh - 100px);
+        }
+
+        .admin-header {
+            margin-bottom: 4rem;
+            padding-top: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .admin-header::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 183, 3, 0.08) 0%, transparent 70%);
+            filter: blur(80px);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .admin-header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.8rem;
+            text-shadow: 
+                0 2px 30px rgba(255, 255, 255, 0.4),
+                0 4px 60px rgba(255, 255, 255, 0.2),
+                0 0 80px rgba(255, 183, 3, 0.1);
+            line-height: 1.2;
+        }
+
+        .admin-header p {
+            color: #cccccc;
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+            background: rgba(61, 61, 61, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 183, 3, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .stat-card:hover::before {
+            left: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(255, 183, 3, 0.15);
+            border-color: rgba(255, 183, 3, 0.4);
+        }
+
+        .stat-label {
+            color: #cccccc;
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            color: #FFB703;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 0 2px 15px rgba(255, 183, 3, 0.3);
+        }
+
+        .stat-change {
+            color: #4ade80;
+            font-size: 0.88rem;
+            margin-top: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Action Bar */
+        .action-bar {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 183, 3, 0.15);
+        }
+
+        .btn {
+            padding: 0.9rem 1.8rem;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FFB703 0%, #ff9a00 100%);
+            color: #000000;
+            box-shadow: 0 4px 15px rgba(255, 183, 3, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 8px 25px rgba(255, 183, 3, 0.5),
+                0 0 30px rgba(255, 183, 3, 0.2);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 183, 3, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Articles Grid */
+        .articles-section {
+            margin-top: 3rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(255, 183, 3, 0.2);
+        }
+
+        .section-header h2 {
+            color: #FFB703;
+            font-size: 2rem;
+            font-weight: 600;
+            text-shadow: 0 2px 15px rgba(255, 183, 3, 0.4);
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .article-card {
+            background: rgba(61, 61, 61, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .article-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 183, 3, 0.05) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .article-card:hover::before {
+            opacity: 1;
+        }
+
+        .article-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(255, 183, 3, 0.1);
+            border-color: rgba(255, 183, 3, 0.3);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(26, 26, 26, 0.4) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .article-content {
+            padding: 2rem;
+        }
+
+        .article-title {
+            color: #ffffff;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .article-meta {
+            color: #cccccc;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .article-actions {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .article-btn {
+            padding: 0.6rem 1.2rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .article-btn:hover {
+            background: rgba(255, 183, 3, 0.15);
+            border-color: rgba(255, 183, 3, 0.3);
+            color: #FFB703;
+            transform: translateY(-2px);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(15px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: rgba(61, 61, 61, 0.95);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 183, 3, 0.2);
+            border-radius: 12px;
+            max-width: 850px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.7),
+                0 0 40px rgba(255, 183, 3, 0.1);
+            margin: 2rem;
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 2.5rem;
+            border-bottom: 1px solid rgba(255, 183, 3, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(255, 183, 3, 0.05) 0%, transparent 100%);
+        }
+
+        .modal-title {
+            color: #FFB703;
+            font-size: 2rem;
+            font-weight: 600;
+            text-shadow: 0 2px 15px rgba(255, 183, 3, 0.4);
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 68, 68, 0.2);
+            border-color: rgba(255, 68, 68, 0.3);
+            color: #ff4444;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2.5rem;
+            max-height: calc(90vh - 200px);
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+            letter-spacing: 0.3px;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 0.98rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #FFB703;
+            box-shadow: 0 0 25px rgba(255, 183, 3, 0.25);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .form-textarea {
+            min-height: 220px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .file-upload {
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 2.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .file-upload:hover {
+            border-color: #FFB703;
+            background: rgba(255, 183, 3, 0.05);
+            box-shadow: 0 0 30px rgba(255, 183, 3, 0.15);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-label {
+            color: #cccccc;
+            transition: color 0.3s;
+        }
+
+        .file-upload:hover .file-label {
+            color: #FFB703;
+        }
+
+        .file-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 1rem;
+            opacity: 0.5;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover .file-icon {
+            opacity: 0.8;
+            transform: scale(1.1);
+        }
+
+        .preview-container {
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .preview-image,
+        .preview-video {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .uploaded-files {
+            margin-top: 1rem;
+        }
+
+        .file-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.8rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .file-name {
+            color: #ffffff;
+            font-size: 0.9rem;
+        }
+
+        .remove-file {
+            background: rgba(255, 68, 68, 0.2);
+            border: 1px solid rgba(255, 68, 68, 0.3);
+            color: #ff4444;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .remove-file:hover {
+            background: rgba(255, 68, 68, 0.3);
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #FFB703 0%, #ff9a00 100%);
+            border: none;
+            border-radius: 50%;
+            color: #000000;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 
+                0 10px 40px rgba(255, 183, 3, 0.5),
+                0 0 60px rgba(255, 183, 3, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fab::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        .fab:hover {
+            transform: scale(1.15) rotate(90deg);
+            box-shadow: 
+                0 15px 50px rgba(255, 183, 3, 0.7),
+                0 0 80px rgba(255, 183, 3, 0.3);
+        }
+
+        .fab-icon {
+            width: 26px;
+            height: 26px;
+            stroke: currentColor;
+            stroke-width: 3;
+            fill: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            nav {
+                padding: 1rem 4%;
+            }
+
+            .contact-btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.85rem;
+            }
+
+            .admin-container {
+                padding: 90px 4% 4rem;
+            }
+
+            .admin-header {
+                margin-bottom: 3rem;
+                padding-top: 1rem;
+            }
+
+            .admin-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+                margin-bottom: 3rem;
+            }
+
+            .articles-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .modal-content {
+                max-width: 95%;
+                margin: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .contact-btn {
+                padding: 0.5rem 1.2rem;
+                font-size: 0.8rem;
+            }
+
+            .admin-container {
+                padding: 80px 5% 3rem;
+            }
+
+            .admin-header {
+                margin-bottom: 2.5rem;
+            }
+
+            .admin-header h1 {
+                font-size: 2rem;
+            }
+
+            .admin-header::before {
+                width: 300px;
+                height: 300px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+                margin-bottom: 2.5rem;
+            }
+
+            .stat-card {
+                min-height: 120px;
+                padding: 1.5rem;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .action-bar {
+                flex-direction: column;
+                gap: 1rem;
+                margin-bottom: 2.5rem;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .fab {
+                width: 58px;
+                height: 58px;
+                bottom: 1.5rem;
+                right: 1.5rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .modal-content {
+                margin: 0.5rem;
+                max-width: 100%;
+            }
+
+            .form-group label {
+                font-size: 0.9rem;
+            }
+
+            .form-control {
+                font-size: 0.95rem;
+                padding: 0.7rem;
+            }
+
+            textarea.form-control {
+                min-height: 150px;
+            }
+
+            .passkey-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .passkey-container h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Passkey Modal -->
+    <div id="passkeyModal">
+        <div class="passkey-container">
+            <h2>🔒 Admin Access</h2>
+            <p>Enter the passkey to access the blog administration panel</p>
+            <input type="password" id="passkeyInput" class="passkey-input" placeholder="Enter passkey" maxlength="4">
+            <p class="passkey-error" id="passkeyError">Incorrect passkey. Please try again.</p>
+            <button onclick="verifyPasskey()" class="passkey-btn">Unlock</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            <span>Naphtali Bryant</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about-me.html">About</a></li>
+            <li><a href="blog-admin.html" class="active">Blog Admin</a></li>
+        </ul>
+        <a href="contact.html" class="contact-btn">Contact</a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="admin-container">
+        <!-- Header -->
+        <div class="admin-header">
+            <h1>Blog Administration</h1>
+            <p>Manage your articles, images, and video content</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Articles</div>
+                <div class="stat-value" id="totalArticles">0</div>
+                <div class="stat-change">+0 this month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Published</div>
+                <div class="stat-value" id="publishedArticles">0</div>
+                <div class="stat-change">Active content</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Drafts</div>
+                <div class="stat-value" id="draftArticles">0</div>
+                <div class="stat-change">Pending review</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Media Files</div>
+                <div class="stat-value" id="totalMedia">0</div>
+                <div class="stat-change">Images & videos</div>
+            </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <button class="btn btn-primary" onclick="openModal()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14m-7-7h14"/>
+                </svg>
+                New Article
+            </button>
+            <button class="btn btn-secondary" onclick="refreshArticles()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+                </svg>
+                Refresh
+            </button>
+        </div>
+
+        <!-- Articles Section -->
+        <div class="articles-section">
+            <div class="section-header">
+                <h2>Recent Articles</h2>
+            </div>
+            <div class="articles-grid" id="articlesGrid">
+                <!-- Sample article card -->
+                <div class="article-card">
+                    <div class="article-image">
+                        <p>No image</p>
+                    </div>
+                    <div class="article-content">
+                        <h3 class="article-title">Welcome to Blog Admin</h3>
+                        <p class="article-meta">Created: November 24, 2025 • Draft</p>
+                        <div class="article-actions">
+                            <button class="article-btn" onclick="editArticle(0)">Edit</button>
+                            <button class="article-btn" onclick="deleteArticle(0)">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button class="fab" onclick="openModal()" title="Create New Article">
+        <svg class="fab-icon" viewBox="0 0 24 24">
+            <path d="M12 5v14m-7-7h14"/>
+        </svg>
+    </button>
+
+    <!-- Article Modal -->
+    <div class="modal" id="articleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create New Article</h2>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="articleForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label class="form-label">Article Title *</label>
+                        <input type="text" id="articleTitle" class="form-input" placeholder="Enter article title..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Author</label>
+                        <input type="text" id="articleAuthor" class="form-input" placeholder="Author name..." value="Naphtali Bryant">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Content *</label>
+                        <textarea id="articleContent" class="form-textarea" placeholder="Write your article content here..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Featured Image</label>
+                        <div class="file-upload" onclick="document.getElementById('imageInput').click()">
+                            <input type="file" id="imageInput" class="file-input" accept="image/*" onchange="handleImageUpload(event)">
+                            <div class="file-label">
+                                <svg class="file-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/>
+                                </svg>
+                                <p>Click to upload image</p>
+                                <p style="font-size: 0.85rem; margin-top: 0.5rem; color: #999;">PNG, JPG, GIF up to 10MB</p>
+                            </div>
+                        </div>
+                        <div id="imagePreview" class="preview-container"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Video (Optional)</label>
+                        <div class="file-upload" onclick="document.getElementById('videoInput').click()">
+                            <input type="file" id="videoInput" class="file-input" accept="video/*" onchange="handleVideoUpload(event)">
+                            <div class="file-label">
+                                <svg class="file-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M17,10.5V7A1,1 0 0,0 16,6H4A1,1 0 0,0 3,7V17A1,1 0 0,0 4,18H16A1,1 0 0,0 17,17V13.5L21,17.5V6.5L17,10.5Z"/>
+                                </svg>
+                                <p>Click to upload video</p>
+                                <p style="font-size: 0.85rem; margin-top: 0.5rem; color: #999;">MP4, WebM up to 100MB</p>
+                            </div>
+                        </div>
+                        <div id="videoPreview" class="preview-container"></div>
+                    </div>
+
+                    <div class="action-bar" style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(255, 183, 3, 0.15); border-bottom: none;">
+                        <button type="submit" name="status" value="draft" class="btn btn-secondary" style="flex: 1;">
+                            Save as Draft
+                        </button>
+                        <button type="submit" name="status" value="published" class="btn btn-primary" style="flex: 1;">
+                            Publish Article
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Passkey verification
+        const ADMIN_PASSKEY = '1234';
+        let isAuthenticated = false;
+
+        function verifyPasskey() {
+            const input = document.getElementById('passkeyInput');
+            const error = document.getElementById('passkeyError');
+            
+            if (input.value === ADMIN_PASSKEY) {
+                document.getElementById('passkeyModal').classList.add('hidden');
+                isAuthenticated = true;
+                error.style.display = 'none';
+                loadArticles();
+            } else {
+                error.style.display = 'block';
+                input.value = '';
+                input.focus();
+                // Shake animation
+                input.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    input.style.animation = '';
+                }, 500);
+            }
+        }
+
+        // Allow enter key to submit passkey
+        document.getElementById('passkeyInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                verifyPasskey();
+            }
+        });
+
+        // Add shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-10px); }
+                75% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Local storage for articles
+        let articles = [];
+        let currentEditIndex = -1;
+
+        // Load articles from localStorage
+        function loadArticles() {
+            const stored = localStorage.getItem('blogArticles');
+            if (stored) {
+                articles = JSON.parse(stored);
+                renderArticles();
+                updateStats();
+            }
+        }
+
+        // Save articles to localStorage
+        function saveArticles() {
+            localStorage.setItem('blogArticles', JSON.stringify(articles));
+            updateStats();
+        }
+
+        // Update statistics
+        function updateStats() {
+            const published = articles.filter(a => a.status === 'published').length;
+            const drafts = articles.filter(a => a.status === 'draft').length;
+            const mediaCount = articles.reduce((count, a) => {
+                return count + (a.image ? 1 : 0) + (a.video ? 1 : 0);
+            }, 0);
+
+            document.getElementById('totalArticles').textContent = articles.length;
+            document.getElementById('publishedArticles').textContent = published;
+            document.getElementById('draftArticles').textContent = drafts;
+            document.getElementById('totalMedia').textContent = mediaCount;
+        }
+
+        // Render articles grid
+        function renderArticles() {
+            const grid = document.getElementById('articlesGrid');
+            
+            if (articles.length === 0) {
+                grid.innerHTML = `
+                    <div class="article-card">
+                        <div class="article-image">
+                            <p>No articles yet</p>
+                        </div>
+                        <div class="article-content">
+                            <h3 class="article-title">Get Started</h3>
+                            <p class="article-meta">Click the + button to create your first article</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = articles.map((article, index) => `
+                <div class="article-card">
+                    ${article.image ? 
+                        `<img src="${article.image}" alt="${article.title}" class="article-image" style="object-fit: cover;">` :
+                        `<div class="article-image"><p>No image</p></div>`
+                    }
+                    <div class="article-content">
+                        <h3 class="article-title">${article.title}</h3>
+                        <p class="article-meta">
+                            By ${article.author || 'Naphtali Bryant'} • ${article.date} • 
+                            <span style="color: ${article.status === 'published' ? '#4ade80' : '#fbbf24'}">
+                                ${article.status === 'published' ? 'Published' : 'Draft'}
+                            </span>
+                        </p>
+                        <div class="article-actions">
+                            <button class="article-btn" onclick="editArticle(${index})">Edit</button>
+                            <button class="article-btn" onclick="viewArticle(${index})">View</button>
+                            <button class="article-btn" onclick="deleteArticle(${index})">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Modal functions
+        function openModal() {
+            if (!isAuthenticated) {
+                alert('Please authenticate first');
+                return;
+            }
+            document.getElementById('articleModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('articleModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            resetForm();
+        }
+
+        // Close modal on outside click
+        document.getElementById('articleModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Handle image upload
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('imagePreview');
+                    preview.style.display = 'block';
+                    preview.innerHTML = `
+                        <img src="${e.target.result}" class="preview-image" alt="Preview">
+                        <button type="button" class="remove-file" onclick="removeImage()" style="margin-top: 0.5rem;">Remove Image</button>
+                    `;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Handle video upload
+        function handleVideoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('videoPreview');
+                    preview.style.display = 'block';
+                    preview.innerHTML = `
+                        <video src="${e.target.result}" class="preview-video" controls></video>
+                        <button type="button" class="remove-file" onclick="removeVideo()" style="margin-top: 0.5rem;">Remove Video</button>
+                    `;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removeImage() {
+            document.getElementById('imageInput').value = '';
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('imagePreview').innerHTML = '';
+        }
+
+        function removeVideo() {
+            document.getElementById('videoInput').value = '';
+            document.getElementById('videoPreview').style.display = 'none';
+            document.getElementById('videoPreview').innerHTML = '';
+        }
+
+        // Handle form submission with passkey verification
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            // Ask for passkey before posting
+            const passkey = prompt('Enter passkey to publish/save article:');
+            if (passkey !== ADMIN_PASSKEY) {
+                alert('Incorrect passkey. Article not saved.');
+                return;
+            }
+
+            const title = document.getElementById('articleTitle').value;
+            const author = document.getElementById('articleAuthor').value;
+            const content = document.getElementById('articleContent').value;
+            const status = event.submitter.value;
+            
+            const imageInput = document.getElementById('imageInput');
+            const videoInput = document.getElementById('videoInput');
+            
+            const article = {
+                title,
+                author: author || 'Naphtali Bryant',
+                content,
+                status,
+                date: new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                }),
+                timestamp: Date.now(),
+                image: null,
+                video: null
+            };
+
+            // Handle image
+            if (imageInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    article.image = e.target.result;
+                    processArticle(article, videoInput);
+                };
+                reader.readAsDataURL(imageInput.files[0]);
+            } else {
+                processArticle(article, videoInput);
+            }
+        }
+
+        function processArticle(article, videoInput) {
+            // Handle video
+            if (videoInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    article.video = e.target.result;
+                    finalizeArticle(article);
+                };
+                reader.readAsDataURL(videoInput.files[0]);
+            } else {
+                finalizeArticle(article);
+            }
+        }
+
+        function finalizeArticle(article) {
+            if (currentEditIndex >= 0) {
+                articles[currentEditIndex] = article;
+                currentEditIndex = -1;
+            } else {
+                articles.unshift(article);
+            }
+            
+            saveArticles();
+            renderArticles();
+            closeModal();
+            
+            alert(`Article "${article.title}" ${article.status === 'published' ? 'published' : 'saved as draft'} successfully!`);
+        }
+
+        // Edit article
+        function editArticle(index) {
+            const article = articles[index];
+            currentEditIndex = index;
+            
+            document.getElementById('articleTitle').value = article.title;
+            document.getElementById('articleAuthor').value = article.author;
+            document.getElementById('articleContent').value = article.content;
+            
+            if (article.image) {
+                const preview = document.getElementById('imagePreview');
+                preview.style.display = 'block';
+                preview.innerHTML = `
+                    <img src="${article.image}" class="preview-image" alt="Preview">
+                    <button type="button" class="remove-file" onclick="removeImage()">Remove Image</button>
+                `;
+            }
+            
+            if (article.video) {
+                const preview = document.getElementById('videoPreview');
+                preview.style.display = 'block';
+                preview.innerHTML = `
+                    <video src="${article.video}" class="preview-video" controls></video>
+                    <button type="button" class="remove-file" onclick="removeVideo()">Remove Video</button>
+                `;
+            }
+            
+            openModal();
+        }
+
+        // View article
+        function viewArticle(index) {
+            const article = articles[index];
+            alert(`Title: ${article.title}\n\nAuthor: ${article.author}\n\nContent:\n${article.content}\n\nStatus: ${article.status}\nDate: ${article.date}`);
+        }
+
+        // Delete article
+        function deleteArticle(index) {
+            const passkey = prompt('Enter passkey to delete this article:');
+            if (passkey !== ADMIN_PASSKEY) {
+                alert('Incorrect passkey. Article not deleted.');
+                return;
+            }
+
+            if (confirm('Are you sure you want to delete this article? This action cannot be undone.')) {
+                articles.splice(index, 1);
+                saveArticles();
+                renderArticles();
+            }
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('articleForm').reset();
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('videoPreview').style.display = 'none';
+            document.getElementById('imagePreview').innerHTML = '';
+            document.getElementById('videoPreview').innerHTML = '';
+            currentEditIndex = -1;
+        }
+
+        // Refresh articles
+        function refreshArticles() {
+            loadArticles();
+            alert('Articles refreshed!');
+        }
+
+        // Focus passkey input on load
+        window.addEventListener('load', function() {
+            document.getElementById('passkeyInput').focus();
+        });
+    </script>
+</body>
+</html>
